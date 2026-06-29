@@ -44,3 +44,20 @@ test/data/legacy_serialized.pt
 
 #Ignore Wandb
 wandb/
+
+# Virtual Environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model checkpoints
+checkpoints/
+weights/
+
+# Outputs
+outputs/
+
+# TensorBoard logs
+runs/
