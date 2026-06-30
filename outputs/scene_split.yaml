@@ -1,0 +1,27 @@
+test:
+- urban_ROIs1970_fall_27
+- grassland_ROIs1970_fall_11
+- barrenland_ROIs1970_fall_26
+train:
+- grassland_ROIs1970_fall_32
+- barrenland_ROIs1970_fall_71
+- grassland_ROIs1970_fall_115
+- grassland_ROIs1970_fall_145
+- agri_ROIs1970_fall_113
+- barrenland_ROIs1970_fall_73
+- urban_ROIs1970_fall_143
+- barrenland_ROIs1970_fall_114
+- barrenland_ROIs1970_fall_2
+- agri_ROIs1970_fall_115
+- urban_ROIs1970_fall_144
+- agri_ROIs1970_fall_19
+- urban_ROIs1970_fall_13
+- barrenland_ROIs1970_fall_124
+- barrenland_ROIs1970_fall_144
+- agri_ROIs1868_summer_59
+- agri_ROIs1970_fall_133
+- urban_ROIs1970_fall_140
+val:
+- grassland_ROIs1970_fall_121
+- agri_ROIs1970_fall_29
+- grassland_ROIs1970_fall_72

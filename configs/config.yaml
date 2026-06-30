@@ -1,0 +1,44 @@
+# config.yaml — all hyperparameters for SAR-to-EO Pix2Pix training
+# Edit data.root to point at your prepared dataset directory.
+
+data:
+  root: "C:/Users/GANESH/sar2eo/data/sen1-2_subset"   # expects root/s1/<scene>/*.png and root/s2/<scene>/*.png
+  image_size: 256
+  val_frac: 0.15
+  test_frac: 0.15
+  split_seed: 42
+  num_workers: 4
+
+model:
+  generator_base_filters: 64       # ablation B uses 32 (lower capacity)
+  discriminator_base_filters: 64
+  in_channels: 1                   # SAR (VV only); set to 2 if using VV+VH from SEN12MS
+  out_channels: 3                  # RGB EO
+
+loss:
+  use_adversarial: true            # ablation A: true vs false (L1 only)
+  use_perceptual: false            # ablation B: true vs false (VGG perceptual term)
+  lambda_l1: 100.0
+  lambda_perceptual: 10.0
+  lambda_gan: 1.0
+
+train:
+  epochs: 15
+  batch_size: 16
+  lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  optimizer: "adam"
+  seed: 42
+  amp: true                        # mixed precision, helps fit free-tier GPU memory/time
+  checkpoint_every: 10
+  log_dir: "outputs/"
+  resume_from: null
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+
+eval:
+  metrics: ["lpips", "fid", "ssim", "psnr"]
+  batch_size: 8
